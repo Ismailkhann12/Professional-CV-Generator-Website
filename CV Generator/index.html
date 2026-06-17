@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI CV Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNa5kFIxf2h6u+vHZR6cDzK7Cr9C7+/HQchonYLcIbfawNn5YkGy6N2NxV0P5OqCC3T6nU4yrIUPq3dyWQFSEG==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-VhKq70DP/7CsGHGus+xqXp9U4aKf8OHlEdArcHyuau873kEcOUoUdb80OSOnQj8UKoeUsRjrqoPBi5LIxN4c/Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <div>
+        <h1>Professional CV Generator</h1>
+        <p>Fill your details, generate a polished CV, and download it as PDF.</p>
+      </div>
+      <div class="header-actions">
+        <button id="generateBtn" type="button">Generate CV</button>
+        <button id="downloadBtn" type="button">Download PDF</button>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <section class="form-panel">
+        <div class="card">
+          <h2>Personal Information</h2>
+          <div class="field-row">
+            <label>Full Name</label>
+            <input id="fullName" type="text" placeholder="Amit Sharma" />
+          </div>
+          <div class="field-row two-col">
+            <div>
+              <label>Email</label>
+              <input id="email" type="email" placeholder="amit@example.com" />
+            </div>
+            <div>
+              <label>Phone</label>
+              <input id="phone" type="tel" placeholder="+91 98765 43210" />
+            </div>
+          </div>
+          <div class="field-row two-col">
+            <div>
+              <label>City</label>
+              <input id="city" type="text" placeholder="Mumbai, India" />
+            </div>
+            <div>
+              <label>LinkedIn / Portfolio</label>
+              <input id="linkedin" type="url" placeholder="https://linkedin.com/in/amit" />
+            </div>
+          </div>
+          <div class="field-row">
+            <label>Current Role</label>
+            <input id="currentRole" type="text" placeholder="Product Manager, Software Engineer..." />
+          </div>
+          <div class="field-row">
+            <label>Career Summary</label>
+            <textarea id="summary" rows="4" placeholder="Enter a brief career summary or leave blank to auto-generate."></textarea>
+          </div>
+        </div>
+
+        <div class="card repeatable-card" id="experienceSection">
+          <div class="section-header">
+            <h2>Experience</h2>
+            <button class="add-btn" data-section="experience">+ Add</button>
+          </div>
+          <div id="experienceItems"></div>
+        </div>
+
+        <div class="card repeatable-card" id="educationSection">
+          <div class="section-header">
+            <h2>Education</h2>
+            <button class="add-btn" data-section="education">+ Add</button>
+          </div>
+          <div id="educationItems"></div>
+        </div>
+
+        <div class="card repeatable-card" id="skillsSection">
+          <div class="section-header">
+            <h2>Skills</h2>
+            <button class="add-btn" data-section="skill">+ Add</button>
+          </div>
+          <div id="skillsItems"></div>
+        </div>
+
+        <div class="card repeatable-card" id="certificateSection">
+          <div class="section-header">
+            <h2>Certifications</h2>
+            <button class="add-btn" data-section="certificate">+ Add</button>
+          </div>
+          <div id="certificateItems"></div>
+        </div>
+      </section>
+
+      <section class="preview-panel">
+        <div class="preview-shell" id="cvPreview">
+          <div class="cv-header">
+            <div>
+              <h1 id="previewName">Your Name</h1>
+              <p id="previewRole">Professional Title</p>
+            </div>
+            <div class="contact-block">
+              <p id="previewEmail">email@example.com</p>
+              <p id="previewPhone">+91 12345 67890</p>
+              <p id="previewLocation">City, Country</p>
+              <p id="previewLinkedIn">linkedin.com/in/username</p>
+            </div>
+          </div>
+
+          <div class="section-group">
+            <div>
+              <h3>Summary</h3>
+              <p id="previewSummary">A results-driven professional with strong achievements and a commitment to delivering business value.</p>
+            </div>
+          </div>
+
+          <div class="section-group split-group">
+            <div class="section-block">
+              <h3>Experience</h3>
+              <div id="previewExperience"></div>
+            </div>
+
+            <div class="section-block">
+              <h3>Education</h3>
+              <div id="previewEducation"></div>
+            </div>
+          </div>
+
+          <div class="section-group split-group">
+            <div class="section-block">
+              <h3>Skills</h3>
+              <p id="previewSkills">Leadership, Communication, Microsoft Office, Technical Writing</p>
+            </div>
+            <div class="section-block">
+              <h3>Certifications</h3>
+              <p id="previewCertifications">AWS Certified, IELTS Advanced, ISO 9001</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
